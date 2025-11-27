@@ -4,15 +4,17 @@
 <a href="https://www.instagram.com/samuell_vitoorr?igsh=MXc0ZXViZGxuNWR3eA=="><img src="https://img.shields.io/badge/instagram-742273?style=for-the-badge&logoColor=F2F2F2&logo=instagram"/></a>
 <img src="https://github.com/AnderMendoza/AnderMendoza/raw/main/assets/line-neon.gif" width="100%">
 
-# **Sistema de Controle de Vendas, Estoque e Juros em Java**
+# **Sistema de Controle de Vendas, Estoque e Juros – Spring Boot**
 
-:link: Sistema simples para calcular comissoes de vendas, gerenciar estoque e calcular juros de atraso.
+:link: API REST em **Java + Spring Boot 4**, criada para o *Desafio Técnico Target*.
 
-:floppy_disk: Lé dados de arquivos JSON externos para vendas e produtos.
+:floppy_disk: Lé arquivos JSON internos para carregar **vendas** e **estoque**.
 
-:man: Permite testar funcionalidades básicas de um sistema de vendas e estoque.
+:man: Expoe servicos REST para simular operacoes reais de um sistema comercial.
 
-:computer: Desenvolvido em Java, utilizando Gson para leitura de JSON.
+:computer: Ideal para estudos e demonstração de arquitetura moderna com Java 21.
+
+<img src="https://github.com/AnderMendoza/AnderMendoza/raw/main/assets/line-neon.gif" width="100%">
 
 ## Tecnologias Usadas
 <details>
@@ -20,9 +22,10 @@
     <div>
       <samp>
         <p align="center">
-          <img src="https://img.shields.io/badge/Java-1e1e2e?&style=for-the-badge&logo=java&logoColor=cba6f7"/>
-          <img src="https://img.shields.io/badge/Gson-1e1e2e?&style=for-the-badge&logo=google&logoColor=cba6f7"/>
-          <img src="https://img.shields.io/badge/JSON-1e1e2e?&style=for-the-badge&logoColor=cba6f7"/> 
+          <img src="https://img.shields.io/badge/Java-1e1e2e?&style=for-the-badge&logo=openjdk&logoColor=cba6f7"/>
+          <img src="https://img.shields.io/badge/Spring Boot 4-1e1e2e?&style=for-the-badge&logo=springboot&logoColor=cba6f7"/>
+          <img src="https://img.shields.io/badge/JSON-1e1e2e?&style=for-the-badge&logoColor=cba6f7"/>
+          <img src="https://img.shields.io/badge/Maven-1e1e2e?&style=for-the-badge&logo=apachemaven&logoColor=cba6f7"/>
         </p>
       </samp>
     </div>
@@ -33,72 +36,128 @@
 
 ## Metodologia
 
-Sistema baseado em `classes separadas` por `responsabilidade`: ComissaoVendas, Estoque, Juros e TesteBasicos.
-Utiliza `JSON externo` para popular dados, `facilitando testes` sem precisar de banco de dados.
-Permite `adicionar` novos produtos ou vendas apenas alterando os arquivos JSON.
-Projetado para `modularidade` e fácil manutencao.
+Sistema baseado no padrao **Controller -> Service -> Domain**, com responsabilidades bem separadas:
+
+
+- **JurosService** → cálculo de juros por atraso
+- **EstoqueService** → movimentação de estoque
+- **ComissaoService** → cálculo de comissões por vendedor
+- **JsonReader** → leitura de JSON do diretório `resources`
+
+✔ Não utiliza banco de dados
+✔ Totalmente configurável via `estoque.json` e `vendas.json`
+✔ Estrutura limpa e fácil de manter
 
 <img src="https://github.com/AnderMendoza/AnderMendoza/raw/main/assets/line-neon.gif" width="100%">
 
 ## Estrutura do Projeto
 
 ```bash
-├── comissao/            # Classes relacionadas a vendas e comissão
-│   ├── Venda.java
-│   └── ComissaoVendas.java
-├── estoque/             # Classes de produtos e controle de estoque
+src/main/java/com/desafioTecnicoTarget/desafio
+│
+├── controller/               # Controladores REST
+│   ├── JurosController.java
+│   ├── EstoqueController.java
+│   ├── ComissaoController.java
+│   └── EstoqueMovimento.java
+│
+├── service/                  # Regras de negócio
+│   ├── JurosService.java
+│   ├── EstoqueService.java
+│   └── ComissaoService.java
+│
+├── domain/                   # Entidades e wrappers JSON
 │   ├── Produto.java
-│   └── Estoque.java
-├── juros/               # Classe para cálculo de juros
-│   └── Juros.java
-├── teste/               # Classe principal para testes do sistema
-│   └── TestesBasicos.java
-├── data/                # Arquivos JSON de dados
-│   ├── vendas.json
-│   └── estoque.json
-├── lib/                 # Bibliotecas externas (Gson)
-│   └── gson-2.10.1.jar
-├── bin/                 # Arquivos compilados
-└── README.md
+│   ├── Venda.java
+│   ├── EstoqueWrapper.java
+│   └── VendasWrapper.java
+│
+├── DTO/
+│   └── JurosRequest.java
+│
+└── util/
+│    └── JsonReader.java       # Leitura de JSON via ObjectMapper
+src/main/resources/
+│── estoque.json
+└── vendas.json
 ```
-
 <img src="https://github.com/AnderMendoza/AnderMendoza/raw/main/assets/line-neon.gif" width="100%">
 
 ## Como Usar
 
-1. Clone o reposit�rio:
+1. Clone o repositorio:
 2. cd Desafio-Target-Simples
-3. Compile o projeto incluindo o Gson no classpath:
+3. Execute com Maven:
 ```bash
-  javac -cp "lib/gson-2.10.1.jar" -d bin comissao/*.java estoque/*.java juros/*.java teste/*.java
+  mvn spring-boot:run
 ```
-4. Execute a aplica��o:
-5. java -cp "bin:lib/gson-2.10.1.jar" teste.TestesBasicos
-6. Confira a saída no console com:
+* Aplicação disponível em:
 ```bash
-  * Comissoes calculadas por vendedor
-  * Estoque final de cada produto
-  * Juros acumulados para datas de vencimento passadas
+  http://localhost:8080
 ```
 
 <img src="https://github.com/AnderMendoza/AnderMendoza/raw/main/assets/line-neon.gif" width="100%">
 
-## Testando com novos dados
-Atualize os arquivos JSON em data/:
+## Endpoints da API
+
+1. **Calculo de Juros**
+POST /api/estoque/movimentar
 
 ```bash
   {
-    "vendas": [
-      { "vendedor": "Novo Vendedor", "valor": 500.0 }
-    ]
-  }
-  {
-    "estoque": [
-      { "codigoProduto": 200, "descricaoProduto": "Novo Produto", "estoque": 10 }
-    ]
+    "valor": 200.0,
+    "vencimento": "10/01/2025"
   }
 ```
-* Reexecute TestesBasicos.java para refletir as alteracoes.
+Response
+
+```bash
+  7.5
+```
+
+2. **Movimentar Estoque**
+POST /api/estoque/movimentar
+
+```bash
+  {
+    "valor": 200.0,
+    "vencimento": "10/01/2025"
+  }
+```
+
+Response
+
+```bash
+  {
+    "codigoProduto": 101,
+    "descricaoProduto": "Caneta Azul",
+    "estoque": 30
+  }
+```
+
+3. **Cálculo de Comissões**
+GET /api/comissoes
+
+```bash
+  {
+    "Joao": 25.0,
+    "Maria": 75.5
+  }
+```
+
+* Calculo feito automaticamente com base em ``vendas.json``.
+
+<img src="https://github.com/AnderMendoza/AnderMendoza/raw/main/assets/line-neon.gif" width="100%">
+
+## Testes Automatizados
+
+Este projeto contém um conjunto completo de **testes unitários e de integração**, garantindo que todos os serviços funcionem corretamente e que o fluxo final do sistema esteja íntegro.
+
+Foram utilizados:
+
+- ✔ **JUnit 5**
+- ✔ **Spring Boot Test**
+- ✔ Testes com leitura real dos arquivos JSON
 
 <img src="https://github.com/AnderMendoza/AnderMendoza/raw/main/assets/line-neon.gif" width="100%">
 <img src="https://github.com/AnderMendoza/AnderMendoza/raw/main/assets/banner-header.gif">

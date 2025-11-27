@@ -1,27 +1,75 @@
-# Compiled class file
+
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
 *.class
-
-# Log file
-*.log
-
-# BlueJ files
-*.ctxt
-
-# J2ME
-.mtj.tmp/
-
-# Package Files #
 *.jar
 *.war
-*.nar
 *.ear
-*.zip
-*.tar.gz
-*.rar
+*.class
+*.log
 
-# Pasta bin compilada
+
 bin/
+out/
+build/
 
-# JVM crash logs
-hs_err_pid*
-replay_pid*
+*.pid
+*.gz
+*.orig
+*.rej
+*.swp
+*.swo
+
+.env
+*.env
+
+*.iws
+*.iml
+*.ipr
+
+.idea/
+*.iml
+*.iws
+out/
+
+.project
+.classpath
+.settings/
+.eclipse/
+
+.vscode/
+.settings/
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+*~
+
+test-output/
+surefire-reports/
+failsafe-reports/
+jacoco.exec
+*.hprof
+
+*.log
+*.tmp
+*.temp
+*.bak
+
+*.json.tmp
+*.json.backup
+
+.trash/
+.cache/
+.cache-loader/
+
+.idea_modules/
+.atlassian/
+*.orig
